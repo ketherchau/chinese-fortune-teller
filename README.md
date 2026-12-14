@@ -1,6 +1,6 @@
-# ParallelU Qimen (奇門遁甲) skill
+# Chinese Fortune Teller: Daily & Life Readings
 
-An agent skill for Qimen Dunjia readings: today's outlook, a decision you are weighing, your life chart, compatibility, dreams.
+An agent skill from ParallelU, using Qimen Dunjia (奇門遁甲): today's outlook, a decision you are weighing, your life chart, compatibility, dreams.
 
 The chart is calculated on your machine by a small Python script. Your AI agent then writes the reading from the templates in [`references/`](references). No account, no server, no extra API key.
 
@@ -24,23 +24,23 @@ Readings come in Chinese or English.
 With the [skills](https://skills.sh) command line, which works with Claude Code, Codex, Cursor and other agents:
 
 ```bash
-npx skills add ketherchau/parallelu-qimen
+npx skills add ketherchau/chinese-fortune-teller
 ```
 
 As a Claude Code plugin:
 
 ```text
-/plugin marketplace add ketherchau/parallelu-qimen
-/plugin install parallelu-qimen@parallelu
+/plugin marketplace add ketherchau/chinese-fortune-teller
+/plugin install chinese-fortune-teller@parallelu
 ```
 
 Or clone it into your agent's skills folder:
 
 ```bash
-git clone https://github.com/ketherchau/parallelu-qimen ~/.claude/skills/parallelu-qimen
+git clone https://github.com/ketherchau/chinese-fortune-teller ~/.claude/skills/chinese-fortune-teller
 ```
 
-For Codex, use `~/.codex/skills/parallelu-qimen` instead.
+For Codex, use `~/.codex/skills/chinese-fortune-teller` instead.
 
 ### Requirements
 

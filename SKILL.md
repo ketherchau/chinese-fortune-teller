@@ -1,14 +1,14 @@
 ---
-name: parallelu-qimen
+name: chinese-fortune-teller
 license: MIT-0
 metadata:
   openclaw:
     requires:
       bins: [python3]
-description: Qimen Dunjia (奇門遁甲) readings from ParallelU - daily or two-hour outlook, lucky directions, a question about a decision, life chart (終身盤), relationship compatibility, ideal partner, love timing, dream interpretation. Use when the user asks for a fortune, horoscope-style or BaZi/Qimen reading, 運程, 奇門, 八字 or 解夢.
+description: Chinese fortune telling from ParallelU, using Qimen Dunjia (奇門遁甲) and BaZi - daily or two-hour outlook, lucky directions, a question about a decision, life chart (終身盤), relationship compatibility, ideal partner, love timing, dream interpretation. Use when the user asks for a fortune, horoscope-style or BaZi/Qimen reading, 運程, 奇門, 八字 or 解夢.
 ---
 
-# ParallelU Qimen readings
+# Chinese Fortune Teller
 
 The script calculates the chart on this machine. You write the reading from it.
 
