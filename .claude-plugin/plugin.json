@@ -1,0 +1,9 @@
+{
+  "name": "parallelu-qimen",
+  "description": "Qimen Dunjia (奇門遁甲) readings: daily outlook, life chart, compatibility and dreams, with the chart calculated on your machine.",
+  "version": "1.0.0",
+  "license": "MIT-0",
+  "author": { "name": "ketherchau" },
+  "homepage": "https://github.com/ketherchau/parallelu-qimen",
+  "keywords": ["qimen", "bazi", "astrology", "divination", "奇門遁甲"]
+}

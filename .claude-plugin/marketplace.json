@@ -1,0 +1,12 @@
+{
+  "name": "parallelu",
+  "owner": { "name": "ketherchau" },
+  "description": "Skills from ParallelU.",
+  "plugins": [
+    {
+      "name": "parallelu-qimen",
+      "source": "./",
+      "description": "Qimen Dunjia readings with the chart calculated on your machine."
+    }
+  ]
+}
