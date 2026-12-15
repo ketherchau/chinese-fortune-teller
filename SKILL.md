@@ -41,5 +41,5 @@ python3 <this skill's folder>/scripts/reading.py --at "1990-05-15 14:30" --gende
 - Fill its `{placeholders}` from the script's JSON (`{language}` is the user's language).
 - Where a template asks for JSON output, write the same sections as readable headings instead.
 - Use only symbols that appear in the script output. Never invent stems, stars, doors or spirits.
-- `palace_scores` (0-100) ranks directions; `hexagrams` is for dream readings.
+- `palace_scores` (0-100) ranks directions; `hexagrams` is for dream readings. Before recommending a direction, check that palace's `patterns` (格局註記): a high score does not override a severely inauspicious pattern such as 六儀擊刑 (described as 極凶) — never put such a palace in the auspicious directions; mention it under cautions instead.
 - Say once that this is for reflection and entertainment, not medical, legal or financial advice.
