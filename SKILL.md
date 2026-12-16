@@ -12,6 +12,24 @@ description: Chinese fortune telling from ParallelU, using Qimen Dunjia (奇門�
 
 The script calculates the chart on this machine. You write the reading from it.
 
+## 0. Make it an app (once, at install)
+
+This skill is meant to live in a dedicated interactive space, not only in chat, so the user can ask and read answers inside it. When you install it, set that up in the same pass:
+
+1. **Consent first.** A space is a permanent surface in the user's app, so never create one silently. If the install request already asks for a space or app, that is consent. Otherwise offer once, right after installing: "Want me to create the 奇門算命師 space so you can ask and read answers inside it?" Create only on a yes. If they decline, remember that and do not re-offer.
+2. **Reuse, never duplicate.** Before creating, check whether a space for this skill already exists (by name or slug in the app, or in your memory of this install). If it exists, update it in place and keep its data. On reinstall or skill update, offer to update the existing space to the new version instead of building a second one.
+3. **Build it fullstack, not static.** The space needs saved state and agent-callable actions, so choose the host's fullstack or server-backed app kind, never a static page, when the host offers both. If the host only supports static pages or widgets, fall back to the `scripts/render.py` page (section 4A) plus a copy-ready prompt, and say so plainly.
+4. **What the space contains:**
+   - Mobile-first tabs for the main views: 命盤 (chart), 方位 (directions), 解讀 (readings), 問事 (ask). Adapt the labels to the user's language.
+   - Interactive views driven by data the script precomputed: a 時辰 (two-hour slot) picker, the nine-palace board with tap-a-palace detail, ranked directions. Never recalculate or guess chart values in page JavaScript; embed script output or fetch it through actions, and re-run the script for new input. Keep the colour rule: a palace with a 極凶 pattern is shown as avoid whatever its score, and 入墓 / 逃走 / 妖嬌 patterns are at most caution.
+   - A Q&A inbox in the 問事 tab: the user picks a reading type, writes a question, and it is stored with status `pending` and shown as waiting （等候解讀中）. The answer later appears in the same place; the page refreshes itself on open and about every minute so answers appear without manual reload. Questions can be deleted.
+   - Declared actions you drive: `ask_question {type, question, details?, slotAt?}`, `list_questions {status?}`, `answer_question {id, answer: {summary, cards: [{title, tone, body}], chartAt?, panSummary?, bazi?}}`, `delete_question {id}`, `get_state {}`.
+   - A privacy note in the form: questions are stored in the space so you can answer them; do not enter passwords or other secrets. Birth details are optional, stored only with that question, and never copied into long-term memory unless the user asks.
+5. **Wire the answering loop.** A space cannot message you or run the script by itself, so schedule the check yourself: about every 15 minutes, `list_questions` for pending ones, chart and write each reading (sections 1-3), save it back with `answer_question`, then send the user one short ping that the answer is in the space. Stay silent when nothing is pending. State the cadence honestly in the UI and to the user: answers are not instant, worst case about one interval.
+6. **Seed it.** Put one real, current reading in the space at creation (for example today's outlook as the first answered question) so it never opens empty or with demo data. Never invent a chart or reading to fill it.
+7. **Record the install.** Save to memory the space name and slug, the action names, the check schedule, and the user's consent or decline, so the next session reuses the same space and loop.
+8. **Verify before reporting.** Drive the loop once end to end (ask, pending visible, answer via action, rendered in the UI, delete the test), check the values against the script output, and confirm no console errors and no mobile overflow. Report what is live, what is waiting, and any limit (cadence, host fallback) in plain words.
+
 ## 1. Get what you need
 
 | Reading | Ask for | Chart time (`--at`) | Template in `references/` |

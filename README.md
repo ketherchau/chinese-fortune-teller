@@ -112,6 +112,8 @@ pip install sxtwl==2.0.7
 
 **3. Ask.** For example: _What does my day look like?_
 
+If your agent can build apps or spaces, it will offer to create the interactive 奇門算命師 space at install: chart, directions and readings in tabs, with a 問事 inbox where you ask inside the space and the answer appears there. To ask for it directly, say: _Review and install this skill, and create its interactive space._
+
 To check the install, run this from the skill folder:
 
 ```bash
