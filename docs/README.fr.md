@@ -48,6 +48,7 @@ Interrogez votre agent sur la journée, une décision, votre thème de vie ou un
 |---|---|---|
 | **Votre agent de code** | Claude Code, Codex, Cursor et les autres agents compatibles avec les skills | `npx skills add ketherchau/chinese-fortune-teller` |
 | **Plugin Claude Code** | Le gérer avec `/plugin` | [Commandes du plugin](#quick-start) |
+| **Page visuelle** | Grille, cartes et tableaux dans un artifact, un canvas ou un navigateur | `python3 scripts/render.py --out chart.html` |
 | **Le script seul** | Obtenir le thème en JSON | `python3 scripts/reading.py` |
 | **ParallelU sur le web** | Rien à installer (connexion requise) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
 

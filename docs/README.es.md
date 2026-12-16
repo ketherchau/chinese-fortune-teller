@@ -48,6 +48,7 @@ Pregunta a tu agente por el día de hoy, una decisión, tu carta de vida o un su
 |---|---|---|
 | **Tu agente de código** | Claude Code, Codex, Cursor y otros agentes compatibles con skills | `npx skills add ketherchau/chinese-fortune-teller` |
 | **Plugin de Claude Code** | Gestionarlo con `/plugin` | [Comandos del plugin](#quick-start) |
+| **Página visual** | Tablero, tarjetas y tablas en un artifact, canvas o navegador | `python3 scripts/render.py --out chart.html` |
 | **El script por sí solo** | Obtener la carta en JSON | `python3 scripts/reading.py` |
 | **ParallelU en la web** | Sin instalar nada (requiere iniciar sesión) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
 

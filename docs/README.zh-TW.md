@@ -48,6 +48,7 @@
 |---|---|---|
 | **你的編程代理** | 支援技能的 Claude Code、Codex、Cursor 等代理 | `npx skills add ketherchau/chinese-fortune-teller` |
 | **Claude Code 外掛** | 以 `/plugin` 管理 | [外掛指令](#quick-start) |
+| **視覺化頁面** | 在 artifact、canvas 或瀏覽器中顯示九宮盤、卡片與表格 | `python3 scripts/render.py --out chart.html` |
 | **單獨使用程式** | 以 JSON 取得命盤 | `python3 scripts/reading.py` |
 | **網頁版 ParallelU** | 無需安裝（需要登入） | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
 

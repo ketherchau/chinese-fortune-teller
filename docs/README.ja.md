@@ -48,6 +48,7 @@
 |---|---|---|
 | **コーディングエージェント** | スキル対応の Claude Code、Codex、Cursor など | `npx skills add ketherchau/chinese-fortune-teller` |
 | **Claude Code プラグイン** | `/plugin` で管理したい | [プラグインのコマンド](#quick-start) |
+| **ビジュアルページ** | artifact、canvas、ブラウザに九宮盤・カード・表を表示 | `python3 scripts/render.py --out chart.html` |
 | **スクリプト単体** | 命盤を JSON で取得 | `python3 scripts/reading.py` |
 | **Web 版 ParallelU** | インストール不要（サインインが必要） | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
 

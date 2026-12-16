@@ -48,6 +48,7 @@
 |---|---|---|
 | **코딩 에이전트** | 스킬을 지원하는 Claude Code, Codex, Cursor 등 | `npx skills add ketherchau/chinese-fortune-teller` |
 | **Claude Code 플러그인** | `/plugin`으로 관리 | [플러그인 명령어](#quick-start) |
+| **시각화 페이지** | artifact, canvas, 브라우저에 구궁반·카드·표 표시 | `python3 scripts/render.py --out chart.html` |
 | **스크립트만 사용** | 명반을 JSON으로 받기 | `python3 scripts/reading.py` |
 | **웹 버전 ParallelU** | 설치 불필요(로그인 필요) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
 

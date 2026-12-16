@@ -48,6 +48,7 @@ Frag deinen Agenten nach dem heutigen Tag, einer Entscheidung, deinem Lebenschar
 |---|---|---|
 | **Dein Coding-Agent** | Claude Code, Codex, Cursor und andere Agenten mit Skill-Unterstützung | `npx skills add ketherchau/chinese-fortune-teller` |
 | **Claude-Code-Plugin** | Verwaltung mit `/plugin` | [Plugin-Befehle](#quick-start) |
+| **Visuelle Seite** | Palasttafel, Karten und Tabellen in Artifact, Canvas oder Browser | `python3 scripts/render.py --out chart.html` |
 | **Nur das Skript** | Das Chart als JSON erhalten | `python3 scripts/reading.py` |
 | **ParallelU im Web** | Nichts zu installieren (Anmeldung nötig) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
 

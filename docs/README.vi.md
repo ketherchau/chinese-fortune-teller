@@ -48,6 +48,7 @@ Hãy hỏi trợ lý về hôm nay, một quyết định, lá số trọn đờ
 |---|---|---|
 | **Trợ lý lập trình** | Claude Code, Codex, Cursor và các trợ lý hỗ trợ skill | `npx skills add ketherchau/chinese-fortune-teller` |
 | **Plugin Claude Code** | Quản lý bằng `/plugin` | [Lệnh plugin](#quick-start) |
+| **Trang trực quan** | Bàn cửu cung, thẻ và bảng trong artifact, canvas hoặc trình duyệt | `python3 scripts/render.py --out chart.html` |
 | **Chỉ dùng mã lệnh** | Lấy lá số dạng JSON | `python3 scripts/reading.py` |
 | **ParallelU trên web** | Không cần cài đặt (cần đăng nhập) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
 

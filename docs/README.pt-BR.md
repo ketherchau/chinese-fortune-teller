@@ -48,6 +48,7 @@ Pergunte ao seu agente sobre o dia de hoje, uma decisão, seu mapa de vida ou um
 |---|---|---|
 | **Seu agente de código** | Claude Code, Codex, Cursor e outros agentes com suporte a skills | `npx skills add ketherchau/chinese-fortune-teller` |
 | **Plugin do Claude Code** | Gerenciar com `/plugin` | [Comandos do plugin](#quick-start) |
+| **Página visual** | Tabuleiro, cartões e tabelas em um artifact, canvas ou navegador | `python3 scripts/render.py --out chart.html` |
 | **Só o script** | Obter o mapa em JSON | `python3 scripts/reading.py` |
 | **ParallelU na web** | Nada para instalar (requer login) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
 

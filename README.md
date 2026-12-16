@@ -53,6 +53,7 @@ Ask your agent about today, a decision, your life chart or a dream. A small Pyth
 |---|---|---|
 | **Your coding agent** | Claude Code, Codex, Cursor and other agents that support skills | `npx skills add ketherchau/chinese-fortune-teller` |
 | **Claude Code plugin** | Managing it with `/plugin` | [Plugin commands](#quick-start) |
+| **A visual page** | Board, cards and tables in an artifact, canvas or browser | `python3 scripts/render.py --out chart.html` |
 | **The script on its own** | Getting the chart as JSON | `python3 scripts/reading.py` |
 | **ParallelU on the web** | Nothing to install (sign-in needed) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
 
