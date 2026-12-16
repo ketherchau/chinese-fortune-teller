@@ -2,7 +2,7 @@
   <img src="logo.png" alt="ParallelU" width="120">
 </p>
 
-<h1 align="center">中国算命师</h1>
+<h1 align="center">奇门算命师</h1>
 
 <p align="center">
   <a href="../README.md">English</a> ·
