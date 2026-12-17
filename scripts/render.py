@@ -67,12 +67,13 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-off
 
 
 def tone(palace: dict) -> str:
-    """A high score never overrides a pattern the engine calls 極凶."""
-    if any("極凶" in p for p in palace["patterns"]):
+    """A high score never overrides a bad pattern: 極凶 is avoid; 入墓, 逃走 and 妖嬌 are at most caution."""
+    notes = " ".join(palace["patterns"])
+    if "極凶" in notes:
         return "avoid"
-    if palace["score"] >= 70:
-        return "good"
-    return "caution" if palace["score"] <= 45 else ""
+    if palace["score"] <= 45 or any(word in notes for word in ("入墓", "逃走", "妖嬌")):
+        return "caution"
+    return "good" if palace["score"] >= 70 else ""
 
 
 def paragraphs(body: str) -> str:

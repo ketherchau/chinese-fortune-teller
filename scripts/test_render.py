@@ -13,5 +13,9 @@ assert "<script" not in html and "<img src=x>" not in html and '"><b>' not in ht
 assert html.count("<details class=\"cell") == 8 and "庚午" in html and "Lectura" in html
 assert "<li><" not in html and "And love?" in html and 'lang="es"' in html
 assert tone({"score": 95, "patterns": ["六儀擊刑: 極凶"]}) == "avoid", "severe pattern beats a high score"
+for note in ("三奇入墓: …", "青龍逃走: …", "騰蛇妖嬌: …"):
+    assert tone({"score": 95, "patterns": [note]}) == "caution", note
+assert tone({"score": 95, "patterns": ["青龍逃走: …", "六儀擊刑: 極凶"]}) == "avoid", "avoid beats caution"
+assert tone({"score": 95, "patterns": ["門迫: …"]}) == "good" and tone({"score": 60, "patterns": []}) == ""
 assert "waiting" not in page(chart, {}, "zh") and "解讀撰寫中" in page(chart, {}, "zh"), "chart-only page"
 print("ok")

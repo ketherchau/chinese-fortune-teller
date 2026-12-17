@@ -59,7 +59,7 @@ Use `--lang zh` for Chinese (Traditional or Simplified) and `en` for every other
 - Fill its `{placeholders}` from the script's JSON. `{language}` is the user's language, named exactly (繁體中文, 简体中文, 日本語, 한국어, Español and so on). Write the whole reading in it, headings included; keep Qimen and BaZi terms in their Chinese characters with a short explanation.
 - Where a template asks for JSON output, write the same sections as readable headings instead.
 - Use only symbols that appear in the script output. Never invent stems, stars, doors or spirits.
-- `palace_scores` (0-100) ranks directions; `hexagrams` is for dream readings. Before recommending a direction, check that palace's `patterns` (格局註記): a high score does not override a severely inauspicious pattern such as 六儀擊刑 (described as 極凶) — never put such a palace in the auspicious directions; mention it under cautions instead.
+- `palace_scores` (0-100) ranks directions; `hexagrams` is for dream readings. Before recommending a direction, check that palace's `patterns` (格局註記): a high score does not override a severely inauspicious pattern such as 六儀擊刑 (described as 極凶) — never put such a palace in the auspicious directions; mention it under cautions instead. A palace with 入墓, 逃走 or 妖嬌 is at most a cautious choice, whatever its score.
 - Say once that this is for reflection and entertainment, not medical, legal or financial advice.
 
 ## 4. Show it, not only tell it
@@ -93,7 +93,7 @@ Add `--gender` for birth charts and `--partner-at` for compatibility. Run it onc
 - `next`: two or three follow-up questions.
 - The page's own labels are English or Traditional Chinese. For any other language, add `"labels": {...}` with your translations, using the keys in `LABELS` at the top of `scripts/render.py`. Pattern notes from the engine stay in Chinese or English.
 
-If your host has you build apps in its own framework instead, build one with the same four steps. Take every chart value from the script's JSON and re-run the script for new input; never calculate or guess a chart in the app. Keep the colour rule: a palace with a 極凶 pattern is shown as avoid, whatever its score.
+If your host has you build apps in its own framework instead, build one with the same four steps. Take every chart value from the script's JSON and re-run the script for new input; never calculate or guess a chart in the app. Keep the colour rule: a palace with a 極凶 pattern is shown as avoid whatever its score, and 入墓 / 逃走 / 妖嬌 patterns are at most caution.
 
 ### B. Chat with Markdown
 
