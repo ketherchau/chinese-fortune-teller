@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/Installer_la_skill-12172A?style=for-the-badge" height="40" alt="Installer la skill"></a>&nbsp;
-  <a href="https://parallelu.novacolleague.com"><img src="https://img.shields.io/badge/Ouvrir_ParallelU_sur_le_web-2E7D66?style=for-the-badge" height="40" alt="Ouvrir ParallelU sur le web"></a>
+  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/Ouvrir_ParallelU_sur_le_web-2E7D66?style=for-the-badge" height="40" alt="Ouvrir ParallelU sur le web"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
   <a href="#what-you-can-ask">Que demander</a> ·
   <a href="#how-it-works">Fonctionnement</a> ·
   <a href="#privacy-and-limits">Confidentialité</a> ·
-  <a href="https://parallelu.novacolleague.com">ParallelU</a>
+  <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ Interrogez votre agent sur la journée, une décision, votre thème de vie ou un
 | **Plugin Claude Code** | Le gérer avec `/plugin` | [Commandes du plugin](#quick-start) |
 | **Page visuelle** | Grille, cartes et tableaux dans un artifact, un canvas ou un navigateur | `python3 scripts/render.py --out chart.html` |
 | **Le script seul** | Obtenir le thème en JSON | `python3 scripts/reading.py` |
-| **ParallelU sur le web** | Rien à installer (connexion requise) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
+| **ParallelU sur le web** | Rien à installer (connexion requise) | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
 <a id="what-you-can-ask"></a>
 
@@ -158,4 +158,4 @@ Il affiche en JSON les quatre piliers (八字), le thème des neuf palais, une n
 
 ---
 
-<p align="center">Par <a href="https://parallelu.novacolleague.com">ParallelU</a>.<br><sub>Illustrations et fond d'en-tête générés avec Google Gemini ; en-tête animé avec HyperFrames.</sub></p>
+<p align="center">Par <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>Illustrations et fond d'en-tête générés avec Google Gemini ; en-tête animé avec HyperFrames.</sub></p>

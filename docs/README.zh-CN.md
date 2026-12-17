@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85%E6%8A%80%E8%83%BD-12172A?style=for-the-badge" height="40" alt="安装技能"></a>&nbsp;
-  <a href="https://parallelu.novacolleague.com"><img src="https://img.shields.io/badge/%E7%BD%91%E9%A1%B5%E7%89%88_ParallelU-2E7D66?style=for-the-badge" height="40" alt="网页版 ParallelU"></a>
+  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/%E7%BD%91%E9%A1%B5%E7%89%88_ParallelU-2E7D66?style=for-the-badge" height="40" alt="网页版 ParallelU"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
   <a href="#what-you-can-ask">可以问什么</a> ·
   <a href="#how-it-works">工作原理</a> ·
   <a href="#privacy-and-limits">隐私</a> ·
-  <a href="https://parallelu.novacolleague.com">ParallelU</a>
+  <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@
 | **Claude Code 插件** | 用 `/plugin` 管理 | [插件命令](#quick-start) |
 | **可视化页面** | 在 artifact、canvas 或浏览器中显示九宫盘、卡片与表格 | `python3 scripts/render.py --out chart.html` |
 | **单独使用脚本** | 以 JSON 获取命盘 | `python3 scripts/reading.py` |
-| **网页版 ParallelU** | 无需安装（需要登录） | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
+| **网页版 ParallelU** | 无需安装（需要登录） | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
 <a id="what-you-can-ask"></a>
 
@@ -158,4 +158,4 @@ python3 scripts/reading.py --at "1990-05-15 14:30" --gender female --lang zh
 
 ---
 
-<p align="center">来自 <a href="https://parallelu.novacolleague.com">ParallelU</a>.<br><sub>卡片插图和页首背景由 Google Gemini 生成；页首动画用 HyperFrames 制作。</sub></p>
+<p align="center">来自 <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>卡片插图和页首背景由 Google Gemini 生成；页首动画用 HyperFrames 制作。</sub></p>

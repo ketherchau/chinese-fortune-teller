@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/Skill_installieren-12172A?style=for-the-badge" height="40" alt="Skill installieren"></a>&nbsp;
-  <a href="https://parallelu.novacolleague.com"><img src="https://img.shields.io/badge/ParallelU_im_Web_%C3%B6ffnen-2E7D66?style=for-the-badge" height="40" alt="ParallelU im Web öffnen"></a>
+  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/ParallelU_im_Web_%C3%B6ffnen-2E7D66?style=for-the-badge" height="40" alt="ParallelU im Web öffnen"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
   <a href="#what-you-can-ask">Was du fragen kannst</a> ·
   <a href="#how-it-works">So funktioniert es</a> ·
   <a href="#privacy-and-limits">Datenschutz</a> ·
-  <a href="https://parallelu.novacolleague.com">ParallelU</a>
+  <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ Frag deinen Agenten nach dem heutigen Tag, einer Entscheidung, deinem Lebenschar
 | **Claude-Code-Plugin** | Verwaltung mit `/plugin` | [Plugin-Befehle](#quick-start) |
 | **Visuelle Seite** | Palasttafel, Karten und Tabellen in Artifact, Canvas oder Browser | `python3 scripts/render.py --out chart.html` |
 | **Nur das Skript** | Das Chart als JSON erhalten | `python3 scripts/reading.py` |
-| **ParallelU im Web** | Nichts zu installieren (Anmeldung nötig) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
+| **ParallelU im Web** | Nichts zu installieren (Anmeldung nötig) | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
 <a id="what-you-can-ask"></a>
 
@@ -158,4 +158,4 @@ Es gibt als JSON die vier Säulen (八字), das Chart der neun Paläste, je Rich
 
 ---
 
-<p align="center">Von <a href="https://parallelu.novacolleague.com">ParallelU</a>.<br><sub>Kartenbilder und Header-Hintergrund mit Google Gemini erzeugt; Header mit HyperFrames animiert.</sub></p>
+<p align="center">Von <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>Kartenbilder und Header-Hintergrund mit Google Gemini erzeugt; Header mit HyperFrames animiert.</sub></p>

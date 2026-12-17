@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/C%C3%A0i_%C4%91%E1%BA%B7t_skill-12172A?style=for-the-badge" height="40" alt="Cài đặt skill"></a>&nbsp;
-  <a href="https://parallelu.novacolleague.com"><img src="https://img.shields.io/badge/M%E1%BB%9F_ParallelU_tr%C3%AAn_web-2E7D66?style=for-the-badge" height="40" alt="Mở ParallelU trên web"></a>
+  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/M%E1%BB%9F_ParallelU_tr%C3%AAn_web-2E7D66?style=for-the-badge" height="40" alt="Mở ParallelU trên web"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
   <a href="#what-you-can-ask">Bạn có thể hỏi gì</a> ·
   <a href="#how-it-works">Cách hoạt động</a> ·
   <a href="#privacy-and-limits">Quyền riêng tư</a> ·
-  <a href="https://parallelu.novacolleague.com">ParallelU</a>
+  <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ Hãy hỏi trợ lý về hôm nay, một quyết định, lá số trọn đờ
 | **Plugin Claude Code** | Quản lý bằng `/plugin` | [Lệnh plugin](#quick-start) |
 | **Trang trực quan** | Bàn cửu cung, thẻ và bảng trong artifact, canvas hoặc trình duyệt | `python3 scripts/render.py --out chart.html` |
 | **Chỉ dùng mã lệnh** | Lấy lá số dạng JSON | `python3 scripts/reading.py` |
-| **ParallelU trên web** | Không cần cài đặt (cần đăng nhập) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
+| **ParallelU trên web** | Không cần cài đặt (cần đăng nhập) | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
 <a id="what-you-can-ask"></a>
 
@@ -158,4 +158,4 @@ Kết quả JSON gồm tứ trụ (八字), bàn cửu cung, điểm và chú gi
 
 ---
 
-<p align="center">Từ <a href="https://parallelu.novacolleague.com">ParallelU</a>.<br><sub>Tranh minh họa và nền đầu trang tạo bằng Google Gemini; hoạt ảnh đầu trang làm bằng HyperFrames.</sub></p>
+<p align="center">Từ <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>Tranh minh họa và nền đầu trang tạo bằng Google Gemini; hoạt ảnh đầu trang làm bằng HyperFrames.</sub></p>

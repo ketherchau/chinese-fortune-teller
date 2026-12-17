@@ -28,7 +28,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/Install_the_skill-12172A?style=for-the-badge" height="40" alt="Install the skill"></a>&nbsp;
-  <a href="https://parallelu.novacolleague.com"><img src="https://img.shields.io/badge/Open_ParallelU_on_the_web-2E7D66?style=for-the-badge" height="40" alt="Open ParallelU on the web"></a>
+  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/Open_ParallelU_on_the_web-2E7D66?style=for-the-badge" height="40" alt="Open ParallelU on the web"></a>
 </p>
 
 <p align="center">
@@ -36,7 +36,7 @@
   <a href="#what-you-can-ask">What you can ask</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#privacy-and-limits">Privacy</a> ·
-  <a href="https://parallelu.novacolleague.com">ParallelU</a>
+  <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
 <p align="center">
@@ -55,7 +55,7 @@ Ask your agent about today, a decision, your life chart or a dream. A small Pyth
 | **Claude Code plugin** | Managing it with `/plugin` | [Plugin commands](#quick-start) |
 | **A visual page** | Board, cards and tables in an artifact, canvas or browser | `python3 scripts/render.py --out chart.html` |
 | **The script on its own** | Getting the chart as JSON | `python3 scripts/reading.py` |
-| **ParallelU on the web** | Nothing to install (sign-in needed) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
+| **ParallelU on the web** | Nothing to install (sign-in needed) | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
 ## What you can ask
 
@@ -157,4 +157,4 @@ It prints JSON with the four pillars (八字), the chart of the nine palaces, a 
 
 ---
 
-<p align="center">From <a href="https://parallelu.novacolleague.com">ParallelU</a>.<br><sub>Card art and header background generated with Google Gemini; header animated with <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>.</sub></p>
+<p align="center">From <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>Card art and header background generated with Google Gemini; header animated with <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>.</sub></p>

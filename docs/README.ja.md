@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/%E3%82%B9%E3%82%AD%E3%83%AB%E3%82%92%E5%B0%8E%E5%85%A5-12172A?style=for-the-badge" height="40" alt="スキルを導入"></a>&nbsp;
-  <a href="https://parallelu.novacolleague.com"><img src="https://img.shields.io/badge/ParallelU_%E3%82%92_Web_%E3%81%A7%E9%96%8B%E3%81%8F-2E7D66?style=for-the-badge" height="40" alt="ParallelU を Web で開く"></a>
+  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/ParallelU_%E3%82%92_Web_%E3%81%A7%E9%96%8B%E3%81%8F-2E7D66?style=for-the-badge" height="40" alt="ParallelU を Web で開く"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
   <a href="#what-you-can-ask">聞けること</a> ·
   <a href="#how-it-works">仕組み</a> ·
   <a href="#privacy-and-limits">プライバシー</a> ·
-  <a href="https://parallelu.novacolleague.com">ParallelU</a>
+  <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@
 | **Claude Code プラグイン** | `/plugin` で管理したい | [プラグインのコマンド](#quick-start) |
 | **ビジュアルページ** | artifact、canvas、ブラウザに九宮盤・カード・表を表示 | `python3 scripts/render.py --out chart.html` |
 | **スクリプト単体** | 命盤を JSON で取得 | `python3 scripts/reading.py` |
-| **Web 版 ParallelU** | インストール不要（サインインが必要） | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
+| **Web 版 ParallelU** | インストール不要（サインインが必要） | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
 <a id="what-you-can-ask"></a>
 
@@ -158,4 +158,4 @@ python3 scripts/reading.py --at "1990-05-15 14:30" --gender female --lang en
 
 ---
 
-<p align="center">提供： <a href="https://parallelu.novacolleague.com">ParallelU</a>.<br><sub>カードの絵とヘッダー背景は Google Gemini で生成し、ヘッダーは HyperFrames でアニメーション化しました。</sub></p>
+<p align="center">提供： <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>カードの絵とヘッダー背景は Google Gemini で生成し、ヘッダーは HyperFrames でアニメーション化しました。</sub></p>

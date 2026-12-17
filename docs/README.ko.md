@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/%EC%8A%A4%ED%82%AC_%EC%84%A4%EC%B9%98-12172A?style=for-the-badge" height="40" alt="스킬 설치"></a>&nbsp;
-  <a href="https://parallelu.novacolleague.com"><img src="https://img.shields.io/badge/%EC%9B%B9%EC%97%90%EC%84%9C_ParallelU_%EC%97%B4%EA%B8%B0-2E7D66?style=for-the-badge" height="40" alt="웹에서 ParallelU 열기"></a>
+  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/%EC%9B%B9%EC%97%90%EC%84%9C_ParallelU_%EC%97%B4%EA%B8%B0-2E7D66?style=for-the-badge" height="40" alt="웹에서 ParallelU 열기"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
   <a href="#what-you-can-ask">물어볼 수 있는 것</a> ·
   <a href="#how-it-works">작동 방식</a> ·
   <a href="#privacy-and-limits">개인정보</a> ·
-  <a href="https://parallelu.novacolleague.com">ParallelU</a>
+  <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@
 | **Claude Code 플러그인** | `/plugin`으로 관리 | [플러그인 명령어](#quick-start) |
 | **시각화 페이지** | artifact, canvas, 브라우저에 구궁반·카드·표 표시 | `python3 scripts/render.py --out chart.html` |
 | **스크립트만 사용** | 명반을 JSON으로 받기 | `python3 scripts/reading.py` |
-| **웹 버전 ParallelU** | 설치 불필요(로그인 필요) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
+| **웹 버전 ParallelU** | 설치 불필요(로그인 필요) | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
 <a id="what-you-can-ask"></a>
 
@@ -158,4 +158,4 @@ python3 scripts/reading.py --at "1990-05-15 14:30" --gender female --lang en
 
 ---
 
-<p align="center">제공: <a href="https://parallelu.novacolleague.com">ParallelU</a>.<br><sub>카드 그림과 상단 배경은 Google Gemini로 생성했고, 상단 애니메이션은 HyperFrames로 만들었습니다.</sub></p>
+<p align="center">제공: <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>카드 그림과 상단 배경은 Google Gemini로 생성했고, 상단 애니메이션은 HyperFrames로 만들었습니다.</sub></p>

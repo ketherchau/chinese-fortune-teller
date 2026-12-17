@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/Instalar_la_skill-12172A?style=for-the-badge" height="40" alt="Instalar la skill"></a>&nbsp;
-  <a href="https://parallelu.novacolleague.com"><img src="https://img.shields.io/badge/Abrir_ParallelU_en_la_web-2E7D66?style=for-the-badge" height="40" alt="Abrir ParallelU en la web"></a>
+  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/Abrir_ParallelU_en_la_web-2E7D66?style=for-the-badge" height="40" alt="Abrir ParallelU en la web"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
   <a href="#what-you-can-ask">Qué puedes preguntar</a> ·
   <a href="#how-it-works">Cómo funciona</a> ·
   <a href="#privacy-and-limits">Privacidad</a> ·
-  <a href="https://parallelu.novacolleague.com">ParallelU</a>
+  <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ Pregunta a tu agente por el día de hoy, una decisión, tu carta de vida o un su
 | **Plugin de Claude Code** | Gestionarlo con `/plugin` | [Comandos del plugin](#quick-start) |
 | **Página visual** | Tablero, tarjetas y tablas en un artifact, canvas o navegador | `python3 scripts/render.py --out chart.html` |
 | **El script por sí solo** | Obtener la carta en JSON | `python3 scripts/reading.py` |
-| **ParallelU en la web** | Sin instalar nada (requiere iniciar sesión) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
+| **ParallelU en la web** | Sin instalar nada (requiere iniciar sesión) | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
 <a id="what-you-can-ask"></a>
 
@@ -158,4 +158,4 @@ Imprime en JSON los cuatro pilares (八字), la carta de los nueve palacios, una
 
 ---
 
-<p align="center">De <a href="https://parallelu.novacolleague.com">ParallelU</a>.<br><sub>Ilustraciones y fondo de cabecera generados con Google Gemini; cabecera animada con HyperFrames.</sub></p>
+<p align="center">De <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>Ilustraciones y fondo de cabecera generados con Google Gemini; cabecera animada con HyperFrames.</sub></p>

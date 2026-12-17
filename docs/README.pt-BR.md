@@ -23,7 +23,7 @@
 
 <p align="center">
   <a href="#quick-start"><img src="https://img.shields.io/badge/Instalar_a_skill-12172A?style=for-the-badge" height="40" alt="Instalar a skill"></a>&nbsp;
-  <a href="https://parallelu.novacolleague.com"><img src="https://img.shields.io/badge/Abrir_o_ParallelU_na_web-2E7D66?style=for-the-badge" height="40" alt="Abrir o ParallelU na web"></a>
+  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/Abrir_o_ParallelU_na_web-2E7D66?style=for-the-badge" height="40" alt="Abrir o ParallelU na web"></a>
 </p>
 
 <p align="center">
@@ -31,7 +31,7 @@
   <a href="#what-you-can-ask">O que perguntar</a> ·
   <a href="#how-it-works">Como funciona</a> ·
   <a href="#privacy-and-limits">Privacidade</a> ·
-  <a href="https://parallelu.novacolleague.com">ParallelU</a>
+  <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
 <p align="center">
@@ -50,7 +50,7 @@ Pergunte ao seu agente sobre o dia de hoje, uma decisão, seu mapa de vida ou um
 | **Plugin do Claude Code** | Gerenciar com `/plugin` | [Comandos do plugin](#quick-start) |
 | **Página visual** | Tabuleiro, cartões e tabelas em um artifact, canvas ou navegador | `python3 scripts/render.py --out chart.html` |
 | **Só o script** | Obter o mapa em JSON | `python3 scripts/reading.py` |
-| **ParallelU na web** | Nada para instalar (requer login) | [parallelu.novacolleague.com](https://parallelu.novacolleague.com) |
+| **ParallelU na web** | Nada para instalar (requer login) | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
 <a id="what-you-can-ask"></a>
 
@@ -158,4 +158,4 @@ Ele imprime em JSON os quatro pilares (八字), o mapa dos nove palácios, uma p
 
 ---
 
-<p align="center">Do <a href="https://parallelu.novacolleague.com">ParallelU</a>.<br><sub>Ilustrações e fundo do cabeçalho gerados com o Google Gemini; cabeçalho animado com HyperFrames.</sub></p>
+<p align="center">Do <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>Ilustrações e fundo do cabeçalho gerados com o Google Gemini; cabeçalho animado com HyperFrames.</sub></p>
