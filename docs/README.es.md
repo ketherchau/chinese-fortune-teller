@@ -111,6 +111,8 @@ pip install sxtwl==2.0.7
 
 **3. Pregunta.** Por ejemplo: _¿Cómo se presenta mi día?_
 
+Si tu agente puede crear apps o spaces, al instalar la skill te propondrá crear el space interactivo 奇門算命師: carta, direcciones y lecturas en pestañas, con un buzón 問事 donde preguntas dentro del space y la respuesta aparece allí. Para pedirlo directamente, di: _Revisa e instala esta skill y crea su space interactivo._
+
 Para comprobar la instalación, ejecuta esto desde la carpeta de la skill:
 
 ```bash

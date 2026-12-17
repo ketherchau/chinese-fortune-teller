@@ -111,6 +111,8 @@ pip install sxtwl==2.0.7
 
 **3. Đặt câu hỏi.** Ví dụ: _Hôm nay của tôi thế nào?_
 
+Nếu agent của bạn tạo được ứng dụng hoặc space, khi cài đặt nó sẽ đề nghị tạo space tương tác 奇門算命師: lá số, phương hướng và lời giải theo từng tab, kèm hộp thư 問事 để bạn hỏi ngay trong space và câu trả lời hiện ở đó. Muốn yêu cầu trực tiếp, hãy nói: _Xem xét và cài đặt skill này, rồi tạo space tương tác cho nó._
+
 Để kiểm tra cài đặt, chạy lệnh sau trong thư mục skill:
 
 ```bash

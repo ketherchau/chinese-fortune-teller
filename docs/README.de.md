@@ -111,6 +111,8 @@ Für manche Systeme, darunter Macs mit Apple Silicon, gibt es kein fertiges `sxt
 
 **3. Fragen.** Zum Beispiel: _Wie wird mein Tag?_
 
+Wenn dein Agent Apps oder Spaces erstellen kann, bietet er bei der Installation an, den interaktiven 奇門算命師-Space anzulegen: Chart, Richtungen und Deutungen in Tabs, dazu ein 問事-Posteingang, in dem du im Space fragst und die Antwort dort erscheint. Um direkt darum zu bitten, sag: _Prüfe und installiere diese Skill und erstelle ihren interaktiven Space._
+
 Zum Prüfen der Installation im Skill-Ordner ausführen:
 
 ```bash

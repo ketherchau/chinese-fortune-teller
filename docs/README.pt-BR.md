@@ -111,6 +111,8 @@ O `sxtwl` não tem pacote pré-compilado para alguns sistemas, incluindo Macs co
 
 **3. Pergunte.** Por exemplo: _Como vai ser o meu dia?_
 
+Se o seu agente consegue criar apps ou spaces, ele vai oferecer na instalação a criação do space interativo 奇門算命師: mapa, direções e leituras em abas, com uma caixa 問事 em que você pergunta dentro do space e a resposta aparece lá. Para pedir diretamente, diga: _Revise e instale esta skill e crie o space interativo dela._
+
 Para conferir a instalação, execute na pasta da skill:
 
 ```bash
