@@ -1,8 +1,8 @@
-<p align="center">
-  <img src="logo.png" alt="ParallelU" width="120">
-</p>
+<p align="center"><img src="logo.png" alt="ParallelU" width="120"></p>
 
 <h1 align="center">奇门算命师</h1>
+
+<p align="center"><sub>Chinese Fortune Teller</sub></p>
 
 <p align="center">
   <a href="../README.md">English</a> ·
@@ -17,147 +17,135 @@
   <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-<p align="center"><b>用奇门遁甲与八字，为你的 AI 代理提供每日及人生解读。</b></p>
+<p align="center"><b>不用算命 App。问你的 agent，就能得到基于真实命盘的解读。</b></p>
 
-<p align="center">命盘在你的电脑上计算，解读由你的代理撰写。</p>
-
-<p align="center">
-  <a href="#quick-start"><img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%85%E6%8A%80%E8%83%BD-12172A?style=for-the-badge" height="40" alt="安装技能"></a>&nbsp;
-  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/%E7%BD%91%E9%A1%B5%E7%89%88_ParallelU-2E7D66?style=for-the-badge" height="40" alt="网页版 ParallelU"></a>
-</p>
+<p align="center">奇门遁甲与八字的 agent skill：今日运势、决策、终身盘、合盘和解梦。命盘在你的电脑上计算，由你的 agent 用你的语言撰写解读。</p>
 
 <p align="center">
   <a href="#quick-start">快速开始</a> ·
-  <a href="#what-you-can-ask">可以问什么</a> ·
-  <a href="#how-it-works">工作原理</a> ·
-  <a href="#privacy-and-limits">隐私</a> ·
+  <a href="../SKILL.md">Skill 本身</a> ·
+  <a href="#just-talk">可以问什么</a> ·
+  <a href="#privacy">隐私</a> ·
   <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
-<p align="center">
-  <a href="hero.mp4"><img src="hero.webp" width="100%" alt="询问今天运势：九宫盘逐格填满，最旺的方位亮起"></a>
-</p>
+<p align="center"><a href="hero.mp4"><img src="hero.webp" width="720" alt="询问今天运势：九宫盘逐格填上，最强的方位亮起"></a></p>
 
-<p align="center"><sub>图中命盘是脚本在 2026 年 12 月 16 日 09:00 的实际输出；回复是节选示例。</sub></p>
+<p align="center"><sub>图中命盘是脚本在 2026 年 12 月 16 日 09:00 的输出，回复为节选示例。</sub></p>
 
-向你的代理询问今天、一个抉择、你的终身盘或一个梦。一个小型 Python 脚本排出奇门盘，代理再按 [`references/`](../references) 中的模板解读。无需账户、服务器或额外的 API 密钥。
+## 为什么选奇门算命师？
 
-## 使用方式
+让聊天机器人看奇门盘，它手上根本没有盘，只能靠猜测填补。这个 skill 先给你的 agent 一个真实的盘：一个小小的 Python 脚本把盘算出来，agent 再用经过测试的提示模板解读。
 
-| | 适合 | 开始 |
+- **不用 App，不用账户。** 适用于 Claude、Claude Code、Codex、Cursor 及任何支持 skill 的 agent。
+- **计算得来，不是猜的。** agent 只能使用脚本输出的天干、九星、八门和八神，严重的凶格比高分更重要。
+- **留在你的电脑上。** 脚本不联网，不需要服务器或 API 密钥。
+
+<a id="quick-start"></a>
+## 快速开始
+
+| 方式 | 适合 | 如何开始 |
 |---|---|---|
-| **你的编程代理** | 支持技能的 Claude Code、Codex、Cursor 等代理 | `npx skills add ketherchau/chinese-fortune-teller` |
-| **Claude Code 插件** | 用 `/plugin` 管理 | [插件命令](#quick-start) |
-| **可视化页面** | 在 artifact、canvas 或浏览器中显示九宫盘、卡片与表格 | `python3 scripts/render.py --out chart.html` |
-| **单独使用脚本** | 以 JSON 获取命盘 | `python3 scripts/reading.py` |
-| **网页版 ParallelU** | 无需安装（需要登录） | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
+| **Skills 命令** | Claude Code、Codex、Cursor 及其他支持 skill 的 agent | `npx skills add ketherchau/chinese-fortune-teller` |
+| **Claude Code 插件** | 用 `/plugin` 管理 | `/plugin marketplace add ketherchau/chinese-fortune-teller`，然后 `/plugin install chinese-fortune-teller@parallelu` |
+| **Skills 文件夹** | 任何读取 skills 文件夹的 agent | `git clone https://github.com/ketherchau/chinese-fortune-teller ~/.claude/skills/chinese-fortune-teller`（Codex：`~/.codex/skills/`） |
+| **没有 agent** | 无需安装（需要登录） | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
-<a id="what-you-can-ask"></a>
+> **只需一个库：** Python 3.10 或以上，再加上 `pip install sxtwl==2.0.7`。部分系统（包括 Apple Silicon Mac）需要现场编译，因此要有 C++ 编译器（Mac：`xcode-select --install`）。安装任何东西前，agent 都会先问你。
 
-## 可以问什么
+<a id="get-started"></a>
+## 一步一步开始
+
+每一步都可以照原样对你的 agent 说。
+
+1. **安装 skill：** `npx skills add ketherchau/chinese-fortune-teller`
+2. **添加库：** 「安装算命 skill 需要的东西。」
+3. **测试：** 「运行算命 skill 的自检。」 (`python3 scripts/test_reading.py`，在 skill 文件夹内)
+4. **创建 space：** 「创建交互式的奇门算命师 space。」仅适用于能创建应用或 space 的 agent。
+5. **问今天：** 「今天运势如何？」
+6. **深入一点：** 「看看我的终身盘：1990 年 5 月 15 日 14:30 出生，女。」
+
+或者一次粘贴这段：
+
+```text
+安装 chinese-fortune-teller skill（https://github.com/ketherchau/chinese-fortune-teller），确认它能运行，可以的话创建它的交互 space，然后给我今天的解读。安装任何东西前先问我。
+```
+
+- 知道准确出生时间就提供。不知道就直说：解读的可靠度会大大降低，agent 也不应该替你猜一个时间。
+- 出生时间以出生地的当地时钟时间为准。
+
+<a id="just-talk"></a>
+## 直接跟你的 agent 说
 
 <table>
   <tr>
-    <td width="25%" align="center" valign="top"><img src="card-today.jpg" alt="山间日出与指南针" width="100%"><br><b>今日运势</b><br><sub>“今天运势如何？”</sub></td>
-    <td width="25%" align="center" valign="top"><img src="card-decision.jpg" alt="两盏灯笼照亮的岔路" width="100%"><br><b>抉择</b><br><sub>“这周要不要接受录用？”</sub></td>
-    <td width="25%" align="center" valign="top"><img src="card-match.jpg" alt="两条互相环游的锦鲤" width="100%"><br><b>合盘</b><br><sub>“我们合适吗？”</sub></td>
-    <td width="25%" align="center" valign="top"><img src="card-dream.jpg" alt="海浪上的弯月" width="100%"><br><b>解梦</b><br><sub>“我昨晚梦见发大水，解梦”</sub></td>
+    <td width="25%" align="center" valign="top"><img src="card-today.jpg" alt="群山日出与罗盘" width="100%"><br><b>今天</b><br><sub>「今天运势如何？」</sub></td>
+    <td width="25%" align="center" valign="top"><img src="card-decision.jpg" alt="两盏灯笼照亮的岔路" width="100%"><br><b>决策</b><br><sub>「这周该接受这份工作邀请吗？」</sub></td>
+    <td width="25%" align="center" valign="top"><img src="card-match.jpg" alt="两条相互环绕的锦鲤" width="100%"><br><b>合盘</b><br><sub>「我们合得来吗？」</sub></td>
+    <td width="25%" align="center" valign="top"><img src="card-dream.jpg" alt="浪上的一弯新月" width="100%"><br><b>解梦</b><br><sub>「我梦见发大水。解梦」</sub></td>
   </tr>
 </table>
 
-| 解读 | 可以这样问 | 需要提供 |
-|---|---|---|
-| 今天或接下来两小时 | “今天运势如何？” | 无 |
-| 抉择 | “这周要不要接受录用？” | 你的问题 |
-| 终身盘 | “看看我的终身盘：1990年5月15日14:30出生，女。” | 出生日期、时间、性别 |
-| 理想伴侣 | “什么样的伴侣适合我？” | 你的出生信息 |
-| 流年桃花 | “哪几年感情运好？” | 你的出生信息 |
-| 合盘 | “我们合适吗？” | 双方出生时间 |
-| 解梦 | “我昨晚梦见发大水。解梦” | 梦境内容 |
-| 自我反思问答 | “给我一个简短的自我反思解读。” | 你的回答 |
+| 你说 | 你的 agent 会 |
+|---|---|
+| 「今天运势如何？」 | 起当下时辰的盘，排列方位并写出你的运势 |
+| 「这周该接受这份工作邀请吗？」 | 起你提问那一刻的盘，针对你的问题解读 |
+| 「看看我的终身盘：1990 年 5 月 15 日 14:30 出生，女。」 | 解读你的四柱、终身盘和大运 |
+| 「什么样的伴侣适合我？」 | 根据你的命盘描述理想伴侣 |
+| 「哪几年的感情运比较好？」 | 逐年看你的姻缘时机 |
+| 「我们合得来吗？」 | 为两人各起一盘并比较；需要双方的出生时间 |
+| 「我昨晚梦见发大水。解梦」 | 用梅花易数卦象解梦 |
+| 「给我一个简短的自我反思解读。」 | 问你几道二选一的问题，再解读你的回答 |
+| 「用页面显示。」 | 画出九宫盘、解读卡片和方位表 |
 
-解读使用你的语言。提示模板为中文和英文；其他语言由代理按英文模板用你的语言撰写。
+- **卡片、表格或纯文本。** 如果 agent 能显示页面（artifact、canvas、浏览器），`scripts/render.py` 会画出九宫盘、解读卡片和方位排名表。在对话中则用 Markdown 表格，其他地方用简短列表。
+- **任何语言。** 模板有中文和英文；agent 会用你的语言撰写，奇门和八字术语保留中文并附简短解释。
 
-<a id="quick-start"></a>
+### 交互 space
 
-## 快速开始
+如果你的 agent 能创建应用或 space，它会在安装时提议创建一个，只在你同意后才创建。
 
-**1. 安装技能。** 使用 [skills](https://skills.sh) 命令行：
+- **四个标签页：** 命盘、方位、解读和问事。
+- **在里面提问：** 问题会显示为「等候解读中」。agent 大约每 15 分钟检查一次，答案会出现在同一位置，所以不是即时回复。
+- **一个 space，真实解读：** 重新安装会更新现有的 space，而且一开始就有一则真实解读，绝不放示例数据。
 
-```bash
-npx skills add ketherchau/chinese-fortune-teller
-```
+不支持应用时，agent 会改为显示可视化页面。
 
-或安装为 Claude Code 插件：
-
-```text
-/plugin marketplace add ketherchau/chinese-fortune-teller
-/plugin install chinese-fortune-teller@parallelu
-```
-
-或克隆到代理的技能文件夹（Codex 请改用 `~/.codex/skills/`）：
-
-```bash
-git clone https://github.com/ketherchau/chinese-fortune-teller ~/.claude/skills/chinese-fortune-teller
-```
-
-**2. 安装唯一的依赖库。** 需要 Python 3.10 或更高版本。
-
-```bash
-pip install sxtwl==2.0.7
-```
-
-`sxtwl` 在部分系统（包括 Apple Silicon Mac）上没有预编译包，pip 会现场编译，因此需要 C++ 编译器（Mac：`xcode-select --install`）。
-
-**3. 提问。** 例如：_今天运势如何？_
-
-如果你的 agent 支持创建应用或 space，它会在安装时提议创建交互式的「奇门算命师」space：命盘、方位和解读分页显示，另有「问事」收件箱，在 space 内提问，答案也会出现在那里。想直接要求的话，可以说：_检查并安装这个 skill，并创建它的交互 space。_
-
-在技能文件夹中运行以下命令检查安装：
-
-```bash
-python3 scripts/test_reading.py
-```
-
-<a id="how-it-works"></a>
-
-## 工作原理
+### 解读是怎样产生的
 
 ```mermaid
 flowchart LR
-  A["你提问"] --> B["reading.py<br>排出命盘"]
-  B --> C["代理选取<br>references/ 模板"]
+  A["你提问"] --> B["reading.py<br>计算命盘"]
+  B --> C["agent 从<br>references/ 选模板"]
   C --> D["用你的语言解读"]
 ```
 
-自己运行脚本，看看代理读到什么：
+自己运行脚本，看看 agent 看到什么：
 
 ```bash
-python3 scripts/reading.py --at "1990-05-15 14:30" --gender female --lang zh
+python3 scripts/reading.py --at "1990-05-15 14:30" --gender female --lang en
 ```
 
-输出 JSON，包含四柱八字、九宫盘、各方位评分及格局注记、梅花易数卦象；加上 `--gender` 时还包含大运。省略 `--at` 即为当前时刻。
+它会输出 JSON，包括四柱（八字）、九宫、每个方位的评分与格局注记、梅花易数卦象，加上 `--gender` 时还有大运。省略 `--at` 即用当前时间。
 
-## 特点
+<a id="privacy"></a>
+## 隐私与坦诚的限制
 
-- **计算而非猜测。** 代理被要求只使用脚本输出中出现的符号。
-- **重视警示。** 评分高的方位若带有极凶格局（如六仪击刑），会列入注意事项，而非推荐。
-- **在你的电脑上计算。** 脚本不发出任何网络请求。
-- **自由使用。** MIT-0，无需署名。
+### 留在你电脑上的
+- **命盘：** 脚本离线运行，没有账户，没有服务器。
+- **可视化页面：** 单个独立文件，不运行任何脚本，也被禁止从网上加载任何内容。
 
-<a id="privacy-and-limits"></a>
-
-## 隐私与限制
-
-- 你的代理背后的模型提供商仍会看到你输入的内容和命盘，与任何对话一样。
-- 时间按出生地的钟表时间计算，没有真太阳时校正。
-- 方位评分只是粗略排序。
-- 解读仅供反思和娱乐，并非医疗、法律或理财建议。
+### 坦诚的限制
+- **你的模型提供商能看到你的对话，** 包括命盘和任何出生信息。
+- **space 会保存你的问题，** 以及你随问题提供的出生信息，存放在 agent 的应用中。不要输入密码或其他机密。
+- **没有真太阳时校正。** 时间以当地时钟时间计算。
+- **评分只是粗略排名。** 像六仪击刑这类极凶格局，无论分数多高都会列入注意事项。
+- **仅供反思和娱乐，** 并非医疗、法律或财务建议。
 
 ## 许可
 
-[MIT-0](../LICENSE)：随意使用。
+[MIT-0](../LICENSE)：随意使用，无需署名。
 
 ---
 
-<p align="center">来自 <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>卡片插图和页首背景由 Google Gemini 生成；页首动画用 HyperFrames 制作。</sub></p>
+<p align="center">来自 <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>卡片插图和页首背景用 <a href="https://gemini.google.com/">Gemini</a> 生成；页首动画用 <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a> 制作。</sub></p>

@@ -1,8 +1,8 @@
-<p align="center">
-  <img src="logo.png" alt="ParallelU" width="120">
-</p>
+<p align="center"><img src="logo.png" alt="ParallelU" width="120"></p>
 
 <h1 align="center">Thầy Bói Trung Hoa</h1>
+
+<p align="center"><sub>奇門算命師</sub></p>
 
 <p align="center">
   <a href="../README.md">English</a> ·
@@ -17,147 +17,135 @@
   <b>Tiếng Việt</b>
 </p>
 
-<p align="center"><b>Luận giải hằng ngày và cả đời bằng Kỳ Môn Độn Giáp (奇門遁甲) và Bát Tự (八字), dành cho trợ lý AI của bạn.</b></p>
+<p align="center"><b>Không cần app tử vi. Hỏi agent của bạn và nhận lời giải từ một lá số thật.</b></p>
 
-<p align="center">Lá số được tính ngay trên máy của bạn. Trợ lý AI viết phần luận giải.</p>
-
-<p align="center">
-  <a href="#quick-start"><img src="https://img.shields.io/badge/C%C3%A0i_%C4%91%E1%BA%B7t_skill-12172A?style=for-the-badge" height="40" alt="Cài đặt skill"></a>&nbsp;
-  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/M%E1%BB%9F_ParallelU_tr%C3%AAn_web-2E7D66?style=for-the-badge" height="40" alt="Mở ParallelU trên web"></a>
-</p>
+<p align="center">Một skill cho agent về Kỳ Môn Độn Giáp (奇門遁甲) và Bát Tự (八字): ngày của bạn, một quyết định, lá số trọn đời, độ hợp nhau hay một giấc mơ. Lá số được tính trên máy của bạn; agent viết lời giải bằng ngôn ngữ của bạn.</p>
 
 <p align="center">
   <a href="#quick-start">Bắt đầu nhanh</a> ·
-  <a href="#what-you-can-ask">Bạn có thể hỏi gì</a> ·
-  <a href="#how-it-works">Cách hoạt động</a> ·
-  <a href="#privacy-and-limits">Quyền riêng tư</a> ·
+  <a href="../SKILL.md">Skill</a> ·
+  <a href="#just-talk">Có thể hỏi gì</a> ·
+  <a href="#privacy">Quyền riêng tư</a> ·
   <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
-<p align="center">
-  <a href="hero.mp4"><img src="hero.webp" width="100%" alt="Hỏi về ngày hôm nay: bàn cửu cung được điền đầy và các hướng tốt nhất sáng lên"></a>
-</p>
+<p align="center"><a href="hero.mp4"><img src="hero.webp" width="720" alt="Khi hỏi về hôm nay, bàn cửu cung lần lượt được điền và các hướng tốt nhất sáng lên"></a></p>
 
-<p align="center"><sub>Lá số trong hình là kết quả thật của mã lệnh cho 09:00 ngày 16/12/2026. Câu trả lời là ví dụ rút gọn.</sub></p>
+<p align="center"><sub>Lá số trong hình là kết quả của script cho 09:00 ngày 16/12/2026. Câu trả lời là ví dụ rút gọn.</sub></p>
 
-Hãy hỏi trợ lý về hôm nay, một quyết định, lá số trọn đời hoặc một giấc mơ. Một đoạn mã Python nhỏ lập bàn Kỳ Môn, rồi trợ lý luận giải theo các mẫu trong [`references/`](../references). Không cần tài khoản, máy chủ hay khóa API nào thêm.
+## Vì sao chọn Thầy Bói Trung Hoa?
 
-## Các cách sử dụng
+Nhờ chatbot xem Kỳ Môn, nó chẳng có lá số nào để đọc nên đành lấp chỗ trống bằng phỏng đoán. Skill này đưa cho agent lá số thật trước: một script Python nhỏ tính ra lá số, rồi agent đọc nó bằng các mẫu prompt đã được kiểm thử.
 
-| | Phù hợp với | Bắt đầu |
+- **Không app, không tài khoản.** Dùng được với Claude, Claude Code, Codex, Cursor và mọi agent hỗ trợ skill.
+- **Tính toán, không đoán.** Agent chỉ được dùng các can, sao, môn và thần mà script trả về, và một cảnh báo nặng quan trọng hơn điểm cao.
+- **Ở lại trên máy bạn.** Script không gửi yêu cầu mạng nào. Không máy chủ, không khóa API.
+
+<a id="quick-start"></a>
+## Bắt đầu nhanh
+
+| Cách | Phù hợp với | Cách bắt đầu |
 |---|---|---|
-| **Trợ lý lập trình** | Claude Code, Codex, Cursor và các trợ lý hỗ trợ skill | `npx skills add ketherchau/chinese-fortune-teller` |
-| **Plugin Claude Code** | Quản lý bằng `/plugin` | [Lệnh plugin](#quick-start) |
-| **Trang trực quan** | Bàn cửu cung, thẻ và bảng trong artifact, canvas hoặc trình duyệt | `python3 scripts/render.py --out chart.html` |
-| **Chỉ dùng mã lệnh** | Lấy lá số dạng JSON | `python3 scripts/reading.py` |
-| **ParallelU trên web** | Không cần cài đặt (cần đăng nhập) | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
+| **Lệnh skills** | Claude Code, Codex, Cursor và các agent hỗ trợ skill khác | `npx skills add ketherchau/chinese-fortune-teller` |
+| **Plugin Claude Code** | Quản lý bằng `/plugin` | `/plugin marketplace add ketherchau/chinese-fortune-teller`, rồi `/plugin install chinese-fortune-teller@parallelu` |
+| **Thư mục skills** | Mọi agent đọc thư mục skills | `git clone https://github.com/ketherchau/chinese-fortune-teller ~/.claude/skills/chinese-fortune-teller` (Codex: `~/.codex/skills/`) |
+| **Không có agent** | Không cần cài đặt (cần đăng nhập) | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
-<a id="what-you-can-ask"></a>
+> **Chỉ một thư viện:** Python 3.10 trở lên, cộng với `pip install sxtwl==2.0.7`. Một số hệ thống, gồm cả Mac Apple Silicon, sẽ biên dịch nó nên cần trình biên dịch C++ (trên Mac: `xcode-select --install`). Agent sẽ hỏi trước khi cài bất cứ thứ gì.
 
-## Bạn có thể hỏi gì
+<a id="get-started"></a>
+## Bắt đầu từng bước
+
+Mỗi bước đều có thể nói nguyên văn với agent.
+
+1. **Cài skill:** `npx skills add ketherchau/chinese-fortune-teller`
+2. **Thêm thư viện:** “Cài những gì skill thầy bói cần.”
+3. **Kiểm tra:** “Chạy bài tự kiểm tra của thầy bói.” (`python3 scripts/test_reading.py` trong thư mục skill)
+4. **Tạo space:** “Tạo space tương tác 奇門算命師.” Chỉ khi agent tạo được ứng dụng hoặc space.
+5. **Hỏi về hôm nay:** “Hôm nay của tôi thế nào?”
+6. **Đi sâu hơn:** “Xem lá số trọn đời của tôi: sinh 14:30 ngày 15/5/1990, nữ.”
+
+Hoặc dán đoạn này một lần:
+
+```text
+Cài skill chinese-fortune-teller (https://github.com/ketherchau/chinese-fortune-teller), kiểm tra xem nó chạy được không, tạo space tương tác của nó nếu được, rồi cho tôi lời giải hôm nay. Hỏi tôi trước khi cài bất cứ thứ gì.
+```
+
+- Hãy cho giờ sinh chính xác nếu bạn biết. Nếu không, hãy nói rõ: lời giải sẽ kém tin cậy hơn nhiều, và agent không bao giờ được đoán giờ thay bạn.
+- Giờ sinh là giờ đồng hồ địa phương nơi bạn sinh ra.
+
+<a id="just-talk"></a>
+## Chỉ cần trò chuyện với agent
 
 <table>
   <tr>
-    <td width="25%" align="center" valign="top"><img src="card-today.jpg" alt="Bình minh trên núi và chiếc la bàn" width="100%"><br><b>Hôm nay</b><br><sub>"Hôm nay của tôi thế nào?"</sub></td>
-    <td width="25%" align="center" valign="top"><img src="card-decision.jpg" alt="Ngã rẽ được hai chiếc đèn lồng soi sáng" width="100%"><br><b>Một quyết định</b><br><sub>"Tuần này tôi có nên nhận lời mời làm việc?"</sub></td>
-    <td width="25%" align="center" valign="top"><img src="card-match.jpg" alt="Hai con cá chép bơi quanh nhau" width="100%"><br><b>Hợp tuổi</b><br><sub>"Chúng tôi có hợp nhau không?"</sub></td>
-    <td width="25%" align="center" valign="top"><img src="card-dream.jpg" alt="Trăng lưỡi liềm trên con sóng" width="100%"><br><b>Giải mộng</b><br><sub>"Tôi mơ thấy lũ lụt"</sub></td>
+    <td width="25%" align="center" valign="top"><img src="card-today.jpg" alt="Bình minh trên núi với chiếc la bàn" width="100%"><br><b>Hôm nay</b><br><sub>“Hôm nay của tôi thế nào?”</sub></td>
+    <td width="25%" align="center" valign="top"><img src="card-decision.jpg" alt="Ngã rẽ được hai chiếc đèn lồng soi sáng" width="100%"><br><b>Một quyết định</b><br><sub>“Tuần này tôi có nên nhận lời mời không?”</sub></td>
+    <td width="25%" align="center" valign="top"><img src="card-match.jpg" alt="Hai chú cá koi bơi vòng quanh nhau" width="100%"><br><b>Độ hợp nhau</b><br><sub>“Chúng ta có hợp nhau không?”</sub></td>
+    <td width="25%" align="center" valign="top"><img src="card-dream.jpg" alt="Vầng trăng khuyết trên con sóng" width="100%"><br><b>Giấc mơ</b><br><sub>“Tôi mơ thấy lũ lụt. 解夢”</sub></td>
   </tr>
 </table>
 
-| Loại luận giải | Hãy thử nói | Cần cung cấp |
-|---|---|---|
-| Hôm nay hoặc hai giờ tới | "Hôm nay của tôi thế nào?" | không cần gì |
-| Một quyết định | "Tuần này tôi có nên nhận lời mời làm việc?" | câu hỏi của bạn |
-| Lá số trọn đời (終身盤) | "Xem lá số trọn đời: sinh 14:30 ngày 15/5/1990, nữ." | ngày, giờ sinh, giới tính |
-| Người bạn đời lý tưởng | "Tôi hợp với kiểu người nào?" | thông tin ngày sinh |
-| Tình duyên theo năm | "Những năm nào tốt cho tình duyên?" | thông tin ngày sinh |
-| Hợp tuổi | "Chúng tôi có hợp nhau không?" | giờ sinh của cả hai |
-| Giải mộng | "Đêm qua tôi mơ thấy lũ lụt." | nội dung giấc mơ |
-| Câu hỏi tự chiêm nghiệm | "Cho tôi một bài luận giải ngắn để tự chiêm nghiệm." | câu trả lời của bạn |
+| Bạn nói | Agent sẽ |
+|---|---|
+| “Hôm nay của tôi thế nào?” | Lập lá số cho khung hai giờ hiện tại, xếp hạng các hướng và viết dự báo cho bạn |
+| “Tuần này tôi có nên nhận lời mời không?” | Lập lá số cho lúc bạn hỏi và đọc theo câu hỏi của bạn |
+| “Xem lá số trọn đời của tôi: sinh 14:30 ngày 15/5/1990, nữ.” | Đọc tứ trụ, lá số trọn đời (終身盤) và đại vận của bạn |
+| “Người bạn đời nào hợp với tôi?” | Mô tả người bạn đời lý tưởng từ lá số của bạn |
+| “Những năm nào tốt cho tình duyên?” | Xem thời điểm tình duyên theo từng năm |
+| “Chúng ta có hợp nhau không?” | Lập lá số của cả hai và so sánh; cần giờ sinh của cả hai |
+| “Đêm qua tôi mơ thấy lũ lụt. 解夢” | Giải mơ bằng quẻ Mai Hoa Dịch Số |
+| “Cho tôi một bài tự soi ngắn.” | Hỏi vài câu chọn một trong hai rồi đọc câu trả lời của bạn |
+| “Hiển thị thành trang.” | Vẽ bàn cửu cung, thẻ lời giải và bảng phương hướng |
 
-Phần luận giải dùng ngôn ngữ của bạn. Mẫu có tiếng Trung và tiếng Anh; với ngôn ngữ khác, trợ lý dựa vào mẫu tiếng Anh và viết bằng ngôn ngữ của bạn.
+- **Thẻ, bảng hoặc văn bản.** Khi agent hiển thị được trang (artifact, canvas, trình duyệt), `scripts/render.py` vẽ bàn cửu cung, lời giải dạng thẻ và bảng xếp hạng phương hướng. Trong chat nó dùng bảng Markdown; ở nơi khác là danh sách ngắn.
+- **Mọi ngôn ngữ.** Các mẫu có tiếng Trung và tiếng Anh; agent viết bằng ngôn ngữ của bạn và giữ thuật ngữ Kỳ Môn, Bát Tự bằng chữ Hán kèm giải thích ngắn.
 
-<a id="quick-start"></a>
+### Space tương tác
 
-## Bắt đầu nhanh
+Nếu agent tạo được ứng dụng hoặc space, nó sẽ đề nghị tạo một space khi cài đặt, và chỉ tạo khi bạn đồng ý.
 
-**1. Cài đặt skill.** Bằng dòng lệnh [skills](https://skills.sh):
+- **Bốn tab:** 命盤 (lá số), 方位 (phương hướng), 解讀 (lời giải) và 問事 (hỏi), ghi nhãn bằng ngôn ngữ của bạn.
+- **Hỏi ngay bên trong:** câu hỏi hiện là 等候解讀中 (đang chờ giải). Agent kiểm tra khoảng 15 phút một lần và đặt câu trả lời ngay chỗ đó, nên không có ngay lập tức.
+- **Một space, lời giải thật:** cài lại sẽ cập nhật space bạn đang có, và nó bắt đầu với một lời giải thật, không bao giờ dùng dữ liệu mẫu.
 
-```bash
-npx skills add ketherchau/chinese-fortune-teller
-```
+Nếu không hỗ trợ ứng dụng, agent sẽ hiển thị trang trực quan thay thế.
 
-Dưới dạng plugin Claude Code:
-
-```text
-/plugin marketplace add ketherchau/chinese-fortune-teller
-/plugin install chinese-fortune-teller@parallelu
-```
-
-Hoặc clone vào thư mục skill của trợ lý (với Codex, dùng `~/.codex/skills/`):
-
-```bash
-git clone https://github.com/ketherchau/chinese-fortune-teller ~/.claude/skills/chinese-fortune-teller
-```
-
-**2. Thêm thư viện duy nhất.** Cần Python 3.10 trở lên.
-
-```bash
-pip install sxtwl==2.0.7
-```
-
-`sxtwl` không có gói dựng sẵn cho một số hệ thống, gồm cả Mac Apple Silicon, nên pip sẽ tự biên dịch. Bạn cần trình biên dịch C++ (trên Mac: `xcode-select --install`).
-
-**3. Đặt câu hỏi.** Ví dụ: _Hôm nay của tôi thế nào?_
-
-Nếu agent của bạn tạo được ứng dụng hoặc space, khi cài đặt nó sẽ đề nghị tạo space tương tác 奇門算命師: lá số, phương hướng và lời giải theo từng tab, kèm hộp thư 問事 để bạn hỏi ngay trong space và câu trả lời hiện ở đó. Muốn yêu cầu trực tiếp, hãy nói: _Xem xét và cài đặt skill này, rồi tạo space tương tác cho nó._
-
-Để kiểm tra cài đặt, chạy lệnh sau trong thư mục skill:
-
-```bash
-python3 scripts/test_reading.py
-```
-
-<a id="how-it-works"></a>
-
-## Cách hoạt động
+### Lời giải được tạo ra thế nào
 
 ```mermaid
 flowchart LR
-  A["Bạn hỏi"] --> B["reading.py<br>lập lá số"]
-  B --> C["Trợ lý chọn mẫu<br>trong references/"]
-  C --> D["Luận giải bằng ngôn ngữ của bạn"]
+  A["Bạn hỏi"] --> B["reading.py<br>tính lá số"]
+  B --> C["Agent chọn một<br>mẫu trong references/"]
+  C --> D["Lời giải bằng ngôn ngữ của bạn"]
 ```
 
-Tự chạy mã lệnh để xem những gì trợ lý nhìn thấy:
+Tự chạy script để xem agent thấy gì:
 
 ```bash
 python3 scripts/reading.py --at "1990-05-15 14:30" --gender female --lang en
 ```
 
-Kết quả JSON gồm tứ trụ (八字), bàn cửu cung, điểm và chú giải cách cục (格局) cho từng hướng, quẻ Mai Hoa và, khi có `--gender`, các đại vận. Bỏ `--at` để dùng thời điểm hiện tại.
+Nó in JSON gồm tứ trụ (八字), cửu cung, điểm và ghi chú cách cục (格局) cho từng hướng, quẻ Mai Hoa và, khi có `--gender`, các đại vận. Bỏ `--at` để dùng thời điểm hiện tại.
 
-## Vì sao chọn skill này
+<a id="privacy"></a>
+## Quyền riêng tư và giới hạn thẳng thắn
 
-- **Tính toán, không đoán mò.** Trợ lý được yêu cầu chỉ dùng các ký hiệu có trong kết quả của mã lệnh.
-- **Cảnh báo được coi trọng.** Hướng điểm cao nhưng mang cách cục rất xấu, như 六儀擊刑, được nêu là điều cần tránh chứ không phải gợi ý.
-- **Tính ngay trên máy bạn.** Mã lệnh không gửi yêu cầu mạng nào.
-- **Tự do sử dụng lại.** MIT-0, không cần ghi nguồn.
+### Những gì ở lại trên máy bạn
+- **Lá số:** script chạy ngoại tuyến, không tài khoản, không máy chủ.
+- **Trang trực quan:** một tệp độc lập, không chạy script nào và bị chặn tải bất cứ thứ gì từ web.
 
-<a id="privacy-and-limits"></a>
-
-## Quyền riêng tư và giới hạn
-
-- Nhà cung cấp mô hình của trợ lý vẫn thấy nội dung bạn nhập và lá số, như mọi cuộc trò chuyện.
-- Giờ được tính theo giờ đồng hồ tại nơi sinh; không hiệu chỉnh giờ mặt trời thực.
-- Điểm các hướng chỉ là xếp hạng tương đối.
-- Luận giải chỉ để chiêm nghiệm và giải trí, không phải tư vấn y tế, pháp lý hay tài chính.
+### Giới hạn thẳng thắn
+- **Nhà cung cấp mô hình thấy cuộc trò chuyện** của bạn với agent, gồm cả lá số và thông tin ngày sinh.
+- **Space lưu câu hỏi của bạn,** cùng thông tin ngày sinh bạn đưa kèm, trong ứng dụng của agent. Đừng nhập mật khẩu hay bí mật khác.
+- **Không hiệu chỉnh giờ mặt trời thực.** Giờ được tính theo giờ đồng hồ địa phương.
+- **Điểm chỉ là xếp hạng tương đối.** Cách cục rất xấu như 六儀擊刑 luôn nằm trong phần cảnh báo, dù điểm cao đến đâu.
+- **Để suy ngẫm và giải trí,** không phải lời khuyên y tế, pháp lý hay tài chính.
 
 ## Giấy phép
 
-[MIT-0](../LICENSE): dùng tùy ý.
+[MIT-0](../LICENSE): dùng tùy ý, không cần ghi công.
 
 ---
 
-<p align="center">Từ <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>Tranh minh họa và nền đầu trang tạo bằng Google Gemini; hoạt ảnh đầu trang làm bằng HyperFrames.</sub></p>
+<p align="center">Từ <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>Tranh minh họa và nền đầu trang làm bằng <a href="https://gemini.google.com/">Gemini</a>; hoạt ảnh đầu trang làm bằng <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>.</sub></p>

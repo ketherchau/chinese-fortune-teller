@@ -1,7 +1,7 @@
 {
   "name": "chinese-fortune-teller",
   "description": "Chinese fortune telling with Qimen Dunjia (奇門遁甲): daily outlook, life chart, compatibility and dreams, with the chart calculated on your machine.",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "license": "MIT-0",
   "author": { "name": "ketherchau" },
   "homepage": "https://github.com/ketherchau/chinese-fortune-teller",

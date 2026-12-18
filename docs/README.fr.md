@@ -1,8 +1,8 @@
-<p align="center">
-  <img src="logo.png" alt="ParallelU" width="120">
-</p>
+<p align="center"><img src="logo.png" alt="ParallelU" width="120"></p>
 
 <h1 align="center">Devin chinois</h1>
+
+<p align="center"><sub>奇門算命師</sub></p>
 
 <p align="center">
   <a href="../README.md">English</a> ·
@@ -17,111 +17,101 @@
   <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-<p align="center"><b>Lectures du jour et de vie par le Qimen Dunjia (奇門遁甲) et le BaZi (八字), pour votre agent IA.</b></p>
+<p align="center"><b>Pas d'appli d'horoscope. Demandez à votre agent et recevez une lecture tirée d'un vrai thème.</b></p>
 
-<p align="center">Le thème est calculé sur votre machine. Votre agent rédige la lecture.</p>
-
-<p align="center">
-  <a href="#quick-start"><img src="https://img.shields.io/badge/Installer_la_skill-12172A?style=for-the-badge" height="40" alt="Installer la skill"></a>&nbsp;
-  <a href="https://parallelu.vitapia.app"><img src="https://img.shields.io/badge/Ouvrir_ParallelU_sur_le_web-2E7D66?style=for-the-badge" height="40" alt="Ouvrir ParallelU sur le web"></a>
-</p>
+<p align="center">Une skill d'agent pour le Qimen Dunjia (奇門遁甲) et le BaZi (八字) : votre journée, une décision, votre thème de vie, une compatibilité ou un rêve. Le thème est calculé sur votre machine ; votre agent écrit la lecture, dans votre langue.</p>
 
 <p align="center">
   <a href="#quick-start">Démarrage rapide</a> ·
-  <a href="#what-you-can-ask">Que demander</a> ·
-  <a href="#how-it-works">Fonctionnement</a> ·
-  <a href="#privacy-and-limits">Confidentialité</a> ·
+  <a href="../SKILL.md">La skill</a> ·
+  <a href="#just-talk">Que demander</a> ·
+  <a href="#privacy">Confidentialité</a> ·
   <a href="https://parallelu.vitapia.app">ParallelU</a>
 </p>
 
-<p align="center">
-  <a href="hero.mp4"><img src="hero.webp" width="100%" alt="On demande à quoi ressemble la journée : la grille des neuf palais se remplit et les meilleures directions s'illuminent"></a>
-</p>
+<p align="center"><a href="hero.mp4"><img src="hero.webp" width="720" alt="En demandant la journée, la grille des neuf palais se remplit et les meilleures directions s'allument"></a></p>
 
-<p align="center"><sub>Le thème affiché est la sortie réelle du script pour le 16 décembre 2026 à 09:00. La réponse est un exemple abrégé.</sub></p>
+<p align="center"><sub>Le thème affiché est la sortie du script pour le 16 décembre 2026 à 09:00. La réponse est un exemple abrégé.</sub></p>
 
-Interrogez votre agent sur la journée, une décision, votre thème de vie ou un rêve. Un petit script Python dresse le thème Qimen, et l'agent l'interprète avec les modèles de [`references/`](../references). Ni compte, ni serveur, ni clé d'API supplémentaire.
+## Pourquoi Devin chinois ?
 
-## Façons de l'utiliser
+Demandez une lecture Qimen à un chatbot : il n'a aucun thème à lire et comble le vide par des suppositions. Cette skill donne d'abord le vrai thème à votre agent : un petit script Python le calcule, et votre agent le lit avec des modèles de prompt éprouvés.
 
-| | Pour qui | Commencer |
+- **Ni appli ni compte.** Fonctionne avec Claude, Claude Code, Codex, Cursor et tout agent compatible avec les skills.
+- **Calculé, pas deviné.** Votre agent ne peut utiliser que les troncs, étoiles, portes et esprits renvoyés par le script, et un avertissement grave l'emporte sur un score élevé.
+- **Reste sur votre machine.** Le script ne fait aucune requête réseau. Ni serveur ni clé d'API.
+
+<a id="quick-start"></a>
+## Démarrage rapide
+
+| Option | Idéal pour | Pour commencer |
 |---|---|---|
-| **Votre agent de code** | Claude Code, Codex, Cursor et les autres agents compatibles avec les skills | `npx skills add ketherchau/chinese-fortune-teller` |
-| **Plugin Claude Code** | Le gérer avec `/plugin` | [Commandes du plugin](#quick-start) |
-| **Page visuelle** | Grille, cartes et tableaux dans un artifact, un canvas ou un navigateur | `python3 scripts/render.py --out chart.html` |
-| **Le script seul** | Obtenir le thème en JSON | `python3 scripts/reading.py` |
-| **ParallelU sur le web** | Rien à installer (connexion requise) | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
+| **Commande skills** | Claude Code, Codex, Cursor et autres agents compatibles avec les skills | `npx skills add ketherchau/chinese-fortune-teller` |
+| **Plugin Claude Code** | La gérer avec `/plugin` | `/plugin marketplace add ketherchau/chinese-fortune-teller`, puis `/plugin install chinese-fortune-teller@parallelu` |
+| **Dossier de skills** | Tout agent qui lit un dossier de skills | `git clone https://github.com/ketherchau/chinese-fortune-teller ~/.claude/skills/chinese-fortune-teller` (Codex : `~/.codex/skills/`) |
+| **Sans agent** | Rien à installer (connexion requise) | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
-<a id="what-you-can-ask"></a>
+> **Une seule bibliothèque :** Python 3.10 ou plus récent, plus `pip install sxtwl==2.0.7`. Certains systèmes, dont les Mac Apple Silicon, la compilent et demandent un compilateur C++ (sur Mac : `xcode-select --install`). Votre agent demande avant d'installer quoi que ce soit.
 
-## Que demander
+<a id="get-started"></a>
+## Démarrer pas à pas
+
+Chaque étape peut être dite telle quelle à votre agent.
+
+1. **Installez la skill :** `npx skills add ketherchau/chinese-fortune-teller`
+2. **Ajoutez la bibliothèque :** « Installe ce dont la skill du devin a besoin. »
+3. **Testez-la :** « Lance l'autotest du devin. » (`python3 scripts/test_reading.py` dans le dossier de la skill)
+4. **Créez un space :** « Crée le space interactif 奇門算命師. » Seulement si votre agent sait créer des applis ou des spaces.
+5. **Interrogez sur aujourd'hui :** « À quoi ressemble ma journée ? »
+6. **Allez plus loin :** « Lis mon thème de vie : née le 15 mai 1990 à 14:30, femme. »
+
+Ou collez ceci une fois :
+
+```text
+Installe la skill chinese-fortune-teller (https://github.com/ketherchau/chinese-fortune-teller), vérifie qu'elle fonctionne, crée son space interactif si tu peux, puis donne-moi la lecture du jour. Demande-moi avant d'installer quoi que ce soit.
+```
+
+- Donnez votre heure de naissance exacte si vous la connaissez. Sinon, dites-le : la lecture est bien moins fiable, et votre agent ne doit jamais en inventer une.
+- L'heure de naissance est l'heure locale du lieu de naissance.
+
+<a id="just-talk"></a>
+## Parlez simplement à votre agent
 
 <table>
   <tr>
-    <td width="25%" align="center" valign="top"><img src="card-today.jpg" alt="Lever de soleil sur des montagnes avec une boussole" width="100%"><br><b>Aujourd'hui</b><br><sub>« À quoi ressemble ma journée ? »</sub></td>
+    <td width="25%" align="center" valign="top"><img src="card-today.jpg" alt="Lever de soleil sur des montagnes, avec une boussole" width="100%"><br><b>Aujourd'hui</b><br><sub>« À quoi ressemble ma journée ? »</sub></td>
     <td width="25%" align="center" valign="top"><img src="card-decision.jpg" alt="Un chemin qui bifurque entre deux lanternes" width="100%"><br><b>Une décision</b><br><sub>« Dois-je accepter l'offre cette semaine ? »</sub></td>
-    <td width="25%" align="center" valign="top"><img src="card-match.jpg" alt="Deux carpes qui tournent l'une autour de l'autre" width="100%"><br><b>Compatibilité</b><br><sub>« Sommes-nous faits l'un pour l'autre ? »</sub></td>
-    <td width="25%" align="center" valign="top"><img src="card-dream.jpg" alt="Un croissant de lune au-dessus d'une vague" width="100%"><br><b>Rêves</b><br><sub>« J'ai rêvé d'une inondation »</sub></td>
+    <td width="25%" align="center" valign="top"><img src="card-match.jpg" alt="Deux carpes koï qui tournent l'une autour de l'autre" width="100%"><br><b>Compatibilité</b><br><sub>« Sommes-nous compatibles ? »</sub></td>
+    <td width="25%" align="center" valign="top"><img src="card-dream.jpg" alt="Un croissant de lune au-dessus d'une vague" width="100%"><br><b>Rêves</b><br><sub>« J'ai rêvé d'une inondation. 解夢 »</sub></td>
   </tr>
 </table>
 
-| Lecture | Dites par exemple | Informations requises |
-|---|---|---|
-| Aujourd'hui ou les deux prochaines heures | « À quoi ressemble ma journée ? » | rien |
-| Une décision | « Dois-je accepter l'offre cette semaine ? » | votre question |
-| Thème de vie (終身盤) | « Lis mon thème de vie : née le 15 mai 1990 à 14h30, femme. » | date, heure de naissance, sexe |
-| Partenaire idéal | « Quel type de partenaire me convient ? » | vos données de naissance |
-| Amour année par année | « Quelles années sont favorables à l'amour ? » | vos données de naissance |
-| Compatibilité | « Sommes-nous faits l'un pour l'autre ? » | les deux heures de naissance |
-| Rêve | « J'ai rêvé d'une inondation cette nuit. » | le rêve |
-| Quiz d'introspection | « Fais-moi une courte lecture d'introspection. » | vos réponses |
+| Vous dites | Votre agent |
+|---|---|
+| « À quoi ressemble ma journée ? » | Établit le thème du créneau de deux heures en cours, classe les directions et écrit vos perspectives |
+| « Dois-je accepter l'offre cette semaine ? » | Établit le thème du moment où vous demandez et le lit pour votre question |
+| « Lis mon thème de vie : née le 15 mai 1990 à 14:30, femme. » | Lit vos quatre piliers, votre thème de vie (終身盤) et vos cycles de chance |
+| « Quel type de partenaire me convient ? » | Décrit votre partenaire idéal d'après votre thème natal |
+| « Quelles années sont propices à l'amour ? » | Parcourt vos moments propices à l'amour, année par année |
+| « Sommes-nous compatibles ? » | Établit le thème des deux personnes et les compare ; il faut les deux heures de naissance |
+| « J'ai rêvé d'une inondation cette nuit. 解夢 » | Lit le rêve avec les hexagrammes de la fleur de prunier |
+| « Fais-moi une courte lecture d'introspection. » | Pose quelques questions à deux choix, puis lit vos réponses |
+| « Montre-le sous forme de page. » | Dessine la grille des neuf palais, des cartes de lecture et un tableau des directions |
 
-Les lectures arrivent dans votre langue. Les modèles sont en chinois et en anglais ; pour les autres langues, l'agent part du modèle anglais et écrit dans la vôtre.
+- **Cartes, tableaux ou texte.** Si votre agent peut afficher une page (artifact, canvas, navigateur), `scripts/render.py` dessine la grille, la lecture en cartes et un tableau des directions classées. Dans le chat, il utilise des tableaux Markdown ; ailleurs, des listes courtes.
+- **Toutes les langues.** Les modèles sont en chinois et en anglais ; votre agent écrit dans votre langue et garde les termes du Qimen et du BaZi en caractères chinois avec une courte explication.
 
-<a id="quick-start"></a>
+### Le space interactif
 
-## Démarrage rapide
+Si votre agent sait créer des applis ou des spaces, il propose d'en créer un à l'installation, et seulement si vous dites oui.
 
-**1. Installez la skill.** Avec la ligne de commande [skills](https://skills.sh) :
+- **Quatre onglets :** 命盤 (thème), 方位 (directions), 解讀 (lectures) et 問事 (question), libellés dans votre langue.
+- **Posez vos questions dedans :** votre question attend avec la mention 等候解讀中 (en attente). Votre agent vérifie environ toutes les 15 minutes et place la réponse au même endroit : ce n'est donc pas instantané.
+- **Un seul space, de vraies lectures :** réinstaller met à jour le space existant, qui démarre avec une vraie lecture, jamais des données de démonstration.
 
-```bash
-npx skills add ketherchau/chinese-fortune-teller
-```
+Sans prise en charge des applis, votre agent affiche la page visuelle à la place.
 
-Comme plugin Claude Code :
-
-```text
-/plugin marketplace add ketherchau/chinese-fortune-teller
-/plugin install chinese-fortune-teller@parallelu
-```
-
-Ou clonez-la dans le dossier de skills de votre agent (pour Codex, utilisez `~/.codex/skills/`) :
-
-```bash
-git clone https://github.com/ketherchau/chinese-fortune-teller ~/.claude/skills/chinese-fortune-teller
-```
-
-**2. Ajoutez l'unique bibliothèque.** Python 3.10 ou plus récent est requis.
-
-```bash
-pip install sxtwl==2.0.7
-```
-
-`sxtwl` n'a pas de paquet précompilé pour certains systèmes, dont les Mac Apple Silicon : pip le compile alors, ce qui demande un compilateur C++ (sur Mac : `xcode-select --install`).
-
-**3. Demandez.** Par exemple : _À quoi ressemble ma journée ?_
-
-Si votre agent sait créer des applications ou des spaces, il proposera à l'installation de créer le space interactif 奇門算命師 : thème, directions et lectures en onglets, avec une boîte 問事 où vous posez votre question dans le space et où la réponse s'affiche. Pour le demander directement, dites : _Examine et installe cette skill, puis crée son space interactif._
-
-Pour vérifier l'installation, lancez ceci depuis le dossier de la skill :
-
-```bash
-python3 scripts/test_reading.py
-```
-
-<a id="how-it-works"></a>
-
-## Fonctionnement
+### Comment naît une lecture
 
 ```mermaid
 flowchart LR
@@ -130,34 +120,32 @@ flowchart LR
   C --> D["Lecture dans votre langue"]
 ```
 
-Lancez le script pour voir ce que voit l'agent :
+Lancez le script vous-même pour voir ce que voit votre agent :
 
 ```bash
 python3 scripts/reading.py --at "1990-05-15 14:30" --gender female --lang en
 ```
 
-Il affiche en JSON les quatre piliers (八字), le thème des neuf palais, une note et des remarques de configuration (格局) par direction, les hexagrammes de la fleur de prunier et, avec `--gender`, les cycles de chance. Sans `--at`, c'est l'instant présent.
+Il affiche du JSON avec les quatre piliers (八字), les neuf palais, un score et des notes de configuration (格局) par direction, les hexagrammes de la fleur de prunier et, avec `--gender`, les cycles de chance. Omettez `--at` pour le moment présent.
 
-## Pourquoi cette skill
+<a id="privacy"></a>
+## Confidentialité et limites honnêtes
 
-- **Calculé, pas deviné.** L'agent a pour consigne de n'utiliser que les symboles présents dans la sortie du script.
-- **Les alertes comptent.** Une direction bien notée mais portant une configuration très néfaste, comme 六儀擊刑, est signalée comme précaution et non recommandée.
-- **Calculé sur votre machine.** Le script n'envoie aucune requête réseau.
-- **Libre de réutilisation.** MIT-0, sans mention obligatoire.
+### Ce qui reste sur votre machine
+- **Le thème :** le script fonctionne hors ligne, sans compte ni serveur.
+- **La page visuelle :** un fichier autonome qui n'exécute aucun script et ne peut rien charger depuis le web.
 
-<a id="privacy-and-limits"></a>
-
-## Confidentialité et limites
-
-- Le fournisseur du modèle de votre agent voit tout de même ce que vous saisissez et le thème, comme dans toute conversation.
-- Les heures sont les heures locales du lieu de naissance, sans correction en temps solaire vrai.
-- Les notes de direction sont un classement approximatif.
-- Les lectures servent à la réflexion et au divertissement, pas de conseil médical, juridique ou financier.
+### Limites honnêtes
+- **Votre fournisseur de modèle voit votre conversation** avec votre agent, y compris le thème et les données de naissance.
+- **Le space conserve vos questions,** et les données de naissance données avec elles, dans l'appli de votre agent. N'y saisissez ni mot de passe ni autre secret.
+- **Pas de correction en temps solaire vrai.** Les heures sont prises comme heure locale.
+- **Les scores sont un classement approximatif.** Une configuration très défavorable comme 六儀擊刑 passe dans les mises en garde, quel que soit le score.
+- **Pour la réflexion et le divertissement,** pas un conseil médical, juridique ou financier.
 
 ## Licence
 
-[MIT-0](../LICENSE) : utilisez-le comme vous voulez.
+[MIT-0](../LICENSE) : utilisez-la comme vous voulez, sans obligation de citer.
 
 ---
 
-<p align="center">Par <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>Illustrations et fond d'en-tête générés avec Google Gemini ; en-tête animé avec HyperFrames.</sub></p>
+<p align="center">Par <a href="https://parallelu.vitapia.app">ParallelU</a>.<br><sub>Illustrations et fond d'en-tête réalisés avec <a href="https://gemini.google.com/">Gemini</a> ; en-tête animé avec <a href="https://github.com/heygen-com/hyperframes">HyperFrames</a>.</sub></p>
