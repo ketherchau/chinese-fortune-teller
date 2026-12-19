@@ -24,6 +24,7 @@
 <p align="center">
   <a href="#quick-start">快速開始</a> ·
   <a href="../SKILL.md">Skill 本身</a> ·
+  <a href="#muse">在 Muse 使用</a> ·
   <a href="#just-talk">可以問甚麼</a> ·
   <a href="#privacy">私隱</a> ·
   <a href="https://parallelu.vitapia.app">ParallelU</a>
@@ -49,6 +50,7 @@
 | **Skills 指令** | Claude Code、Codex、Cursor 及其他支援 skill 的 agent | `npx skills add ketherchau/chinese-fortune-teller` |
 | **Claude Code 外掛** | 用 `/plugin` 管理 | `/plugin marketplace add ketherchau/chinese-fortune-teller`，然後 `/plugin install chinese-fortune-teller@parallelu` |
 | **Skills 資料夾** | 任何讀取 skills 資料夾的 agent | `git clone https://github.com/ketherchau/chinese-fortune-teller ~/.claude/skills/chinese-fortune-teller`（Codex：`~/.codex/skills/`） |
+| **Muse** | Meta 的個人 agent，附互動 space | 貼上一句訊息——[步驟見下](#muse) |
 | **沒有 agent** | 無需安裝（需要登入） | [parallelu.vitapia.app](https://parallelu.vitapia.app) |
 
 > **只需一個程式庫：** Python 3.10 或以上，再加上 `pip install sxtwl==2.0.7`。部分系統（包括 Apple Silicon Mac）需要現場編譯，因此要有 C++ 編譯器（Mac：`xcode-select --install`）。安裝任何東西前，agent 都會先問你。
@@ -73,6 +75,67 @@
 
 - 知道準確出生時間就提供。不知道就直說：解讀的可靠度會大減，agent 也不應該替你猜一個時間。
 - 出生時間以出生地的當地時鐘時間為準。
+
+<a id="muse"></a>
+## 在 Muse 使用
+
+[Muse](https://muse.ai) 是 Meta 的個人 AI agent。它有自己的電腦，可以從 GitHub 連結安裝 skill，也可以為這個 skill 建立一個互動 **space**——即 Muse 內的小型 app。無需人手安裝任何東西：貼上一句訊息，Muse 會處理其餘步驟，建立永久介面前會先問你。
+
+### 1. 在 Muse 安裝 skill
+
+開啟 Muse（app 或 muse.ai），傳送：
+
+```text
+Review and install this skill, and create its interactive space: https://github.com/ketherchau/chinese-fortune-teller
+```
+
+這一句就是整個安裝。Muse 會：
+
+1. **先審查 repo**，告訴你它發現甚麼——skill 做甚麼、運行甚麼、有甚麼要注意——然後才安裝。
+2. **安裝為 custom skill** 在它自己的電腦上，包括所需的一個 library（`sxtwl`，在 skill 自己的 Python 環境），並運行自我測試（`scripts/test_reading.py`）證明排盤引擎正常。
+3. **建立 space 前先問你。** Space 是你 Muse 內的永久介面，只會在你同意後建立。想先在對話中使用也可以，之後隨時再要求建立。
+
+想逐步來？以下可以分開傳送：
+
+```text
+Review this skill first: https://github.com/ketherchau/chinese-fortune-teller
+Install it.
+Create the interactive 奇門算命師 space for it.
+```
+
+### 2. 開始使用
+
+安裝後直接跟 Muse 說話即可——不用指令，不用設定：
+
+- 「今日運程如何？」
+- 「應唔應該接受呢個 offer？」——決策占，以你發問一刻起盤
+- 「幫我排終身盤」——Muse 會問出生日期、時間和性別；知道確實時間就給確實時間，不知道就明說
+- 「我哋夾唔夾？」——合盤，需要雙方出生時間
+- 「我尋晚發夢夢見水浸，幫我解夢」
+
+Muse 會以你的本地時間起盤，用你的語言寫解讀，適當時以視覺頁面顯示九宮盤。出生資料只用於你要求的那次解讀；不想它記住就告訴它。
+
+### 3. Muse 內的奇門算命師 space
+
+Space 是 fullstack Muse app，有四個分頁：
+
+- **命盤**——你選的兩小時時辰的九宮盤；點任何一宮看門、星、神、分數和格局註記。時辰每日向前滾動，選擇器永遠顯示今日。
+- **方位**——該時辰八個方位的排名，警告格局（如入墓、六儀擊刑）會蓋過分數：高分但有嚴重格局的宮只會顯示為慎用，永遠不會是最佳方位。
+- **解讀**——你最近一次解讀，以卡片顯示。
+- **問事**——在 space 內發問，不用回到對話。你會即時看到盤面預覽；完整文字答案會在 Muse 下次檢查時（約每 15 分鐘）出現在同一位置，Muse 亦會在對話中通知你。
+
+值得知道：
+
+- **只有一個 space，持續更新。** 重新安裝或更新 skill 會更新你已有的 space，Muse 不會建立重複的。Skill 有更新時隨時說「更新奇門 space」。
+- **問題會儲存在 space 內**，讓 Muse 讀取和回答，包括你隨問題提供的出生資料。不要放入密碼或秘密。
+- **答案不是即時的。** 預覽即時，完整解讀要等 Muse 下次檢查。想即刻有答案就在對話中問。
+- **移除：** 叫 Muse 刪除 space 即可，skill 仍在，對話解讀照常。
+
+### Muse 疑難排解
+
+- **Muse 說找不到 skill：** 再貼一次 GitHub 連結並說「install this skill」——安裝是從連結，不是從 app store。
+- **Space 看似過期：** 命盤時辰每日更新；如有一日未更新，space 會顯示過期警告和更新按鈕，或直接叫 Muse 刷新。
+- **解讀用了錯誤時間：** 告訴 Muse 你的時區；起盤應永遠用你的本地時間，不是伺服器時間。
 
 <a id="just-talk"></a>
 ## 直接跟你的 agent 說
